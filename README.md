@@ -34,7 +34,7 @@ This branch is the v0.1.5 local build-tools lineage, **not** the prebuilt runtim
 
 The local build-tools workflow now targets `mii.ko`, `usbnet.ko`, `asix.ko`, `cdc_ncm.ko`, and `r8152.ko`, so a locally built package can include `asix.ko` for USB ID `2001:3c05` and `r8152.ko` for USB ID `0bda:8153` when your supplied kernel tree declares those IDs and exposes `CONFIG_USB_NET_AX8817X` and `CONFIG_USB_RTL8152`. That is a local-build capability, not a new prebuilt v1.0.5 asset.
 
-The user reported a successful printer test with the locally built `asix.ko`: the ASIX AX88772 USB Ethernet adapter registered and reached link up at 100 Mbps full duplex; the exact USB vendor/product ID was not captured. No equivalent physical test was reported for `r8152.ko`.
+The user reported successful printer tests with both locally built modules. The ASIX AX88772 USB Ethernet adapter registered and reached link up at 100 Mbps full duplex; the exact USB vendor/product ID was not captured. The RTL8153 adapter was logged as USB ID `0bda:8153` (`Product: USB 10/100/1000 LAN`), `r8152` v1.08.2 reached `carrier on`, and `ifconfig` showed `eth0` UP RUNNING at `192.168.23.88/24` with 55,135 RX packets, 77 TX packets and no errors.
 
 The v0.1.5 source archives bundle these five locally built modules under `package/modules/` and provide an archive-root `install.sh` that is a full v1.0.5-style installer and installs the full package. They do not bundle the SDK, kernel tree or cross-toolchain. See [full build information](BUILD.md).
 
