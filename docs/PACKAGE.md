@@ -33,6 +33,29 @@ The archive contains:
 
 This package is generated locally. Do not commit `output/` or `package-work/` to Git.
 
+## Release Archives With Bundled Modules
+
+The release TAR and ZIP use the same `package/` layout. Build them from a completed local build:
+
+```sh
+python3 tools/build-release-archives.py --modules-dir output/modules
+```
+
+Both archives contain:
+
+```text
+creality-k1c-ethernet-driver-v0.1.1/package/modules/mii.ko
+creality-k1c-ethernet-driver-v0.1.1/package/modules/usbnet.ko
+creality-k1c-ethernet-driver-v0.1.1/package/modules/asix.ko
+creality-k1c-ethernet-driver-v0.1.1/package/modules/cdc_ncm.ko
+creality-k1c-ethernet-driver-v0.1.1/package/modules/r8152.ko
+creality-k1c-ethernet-driver-v0.1.1/package/module-hashes.sha256
+creality-k1c-ethernet-driver-v0.1.1/package/package-manifest.txt
+creality-k1c-ethernet-driver-v0.1.1/package/SHA256SUMS
+```
+
+The archives also contain the source tree and runtime scripts. They do not include the SDK, kernel tree, cross-toolchain or private paths. See the [full build record](../BUILD.md).
+
 ## Check The Package Hash
 
 From the repository root:

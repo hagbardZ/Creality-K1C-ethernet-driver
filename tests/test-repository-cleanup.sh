@@ -64,6 +64,7 @@ cmp /tmp/k1c-tar-list.out /tmp/k1c-zip-list.out >/dev/null || {
 cat /tmp/k1c-tar-list.out /tmp/k1c-zip-list.out > /tmp/k1c-archive-list.out
 
 for required in \
+  BUILD.md \
   LICENSE \
   README.md \
   CHANGELOG.md \
@@ -94,7 +95,9 @@ do
   }
 done
 
-if grep -E '/dist/|/\.github/maintainers/|ingenic-linux-kernel4\.4\.94-x2000_v12-v8\.0-20220125\.tar\.bz2|\.ko$|/sdk/|/toolchain/|/sysroot/|/firmware/|/private/|/evidence/' /tmp/k1c-archive-list.out; then
+grep -Ev '^package/modules/[^/]*\.ko$' /tmp/k1c-archive-list.out > /tmp/k1c-archive-list-without-modules.out
+
+if grep -E '/dist/|/\.github/maintainers/|ingenic-linux-kernel4\.4\.94-x2000_v12-v8\.0-20220125\.tar\.bz2|\.ko$|/sdk/|/toolchain/|/sysroot/|/firmware/|/private/|/evidence/' /tmp/k1c-archive-list-without-modules.out; then
   echo "release archive contains forbidden content"
   exit 1
 fi

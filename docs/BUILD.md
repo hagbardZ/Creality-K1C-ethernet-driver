@@ -200,3 +200,7 @@ tail -n 100 output/logs/build-modules.log
 : The tree does not declare the adapter ID or `CONFIG_USB_RTL8152`. Use a tree that includes `r8152.c` and enable the Realtek driver before building.
 
 After the build succeeds, continue with [VERIFY.md](VERIFY.md).
+
+## 12. Full Build Record
+
+The consolidated build facts, toolchain record, Kconfig gates, adapter declarations, module hashes and release-archive checksums are in the root [BUILD.md](../BUILD.md).
