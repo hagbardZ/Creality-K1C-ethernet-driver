@@ -8,12 +8,12 @@ for name in mii.ko usbnet.ko asix.ko cdc_ncm.ko r8152.ko; do
   printf '\177ELF%s' "$name" >"$MODULES/$name"
 done
 python3 "$ROOT/tools/build-release-archives.py" --modules-dir "$MODULES" >/tmp/k1c-archive-modes.out
-tar -tvf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.1.tar.gz" | grep 'scripts/check-environment.sh' | grep 'rwx' >/dev/null
-tar -xzf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.1.tar.gz" -C "$EXTRACT"
-cd "$EXTRACT/creality-k1c-ethernet-driver-v0.1.1/package"
+tar -tvf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.2.tar.gz" | grep 'scripts/check-environment.sh' | grep 'rwx' >/dev/null
+tar -xzf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.2.tar.gz" -C "$EXTRACT"
+cd "$EXTRACT/creality-k1c-ethernet-driver-v0.1.2/package"
 sha256sum -c module-hashes.sha256 >/dev/null
 sha256sum -c SHA256SUMS >/dev/null
-python3 - "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.1.zip" <<'PY'
+python3 - "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.2.zip" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as zf:
     names = sorted(zf.namelist())

@@ -111,7 +111,7 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
 
     manifest = [
         "package=k1c-usb-ethernet",
-        "version=0.1.1",
+        f"version={VERSION}",
         "build_source=local-build-tools-release-archive",
         "install_location=selected_by_local_installer",
         "expected_kernel=4.4.94",
@@ -127,7 +127,7 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
         "adapter_usb_id=0bda:8153",
         "adapter_driver=r8152",
         f"built_utc={build_metadata(root)}",
-        "field_test=not_performed",
+        "field_test=asix_user_reported_link_up_100mbps_full_duplex_rtl8152_not_performed",
         "external_inputs=compatible_prepared_kernel_tree_and_ingenic_mips_toolchain_not_bundled",
     ])
     (package / "package-manifest.txt").write_text("\n".join(manifest) + "\n", encoding="utf-8", newline="\n")
@@ -135,7 +135,7 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
     (package / "README.md").write_text(
         "# Release Package\n\n"
         "This directory mirrors the v1.0.5 runtime payload and bundles the five "
-        "modules built by the v0.1.1 local build-tools workflow.\n\n"
+        f"modules built by the v{VERSION} local build-tools workflow.\n\n"
         "## Included Modules\n\n"
         "```text\n"
         + "\n".join(f"modules/{name}" for name in MODULES)

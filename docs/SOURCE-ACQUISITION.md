@@ -1,6 +1,6 @@
 # Getting the kernel source
 
-> **Scope:** This document describes the **v0.1.1 local build-tools**
+> **Scope:** This document describes the **v0.1.2 local build-tools**
 > workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
 > For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
@@ -20,6 +20,16 @@ ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2
 This is an Ingenic X2000 Linux 4.4.94 source package. It is not included in this repository, and it is not uploaded to the project release.
 
 This package is not confirmed to be the exact source used for every Creality K1C firmware. Users must still validate the source tree, module metadata, and runtime behavior before relying on built modules.
+
+## Downloading from Ingenic FTP
+
+- **FTP URL:** <ftp://ftp.ingenic.com.cn/DevSupport/X2000/X2000/01_SW/07_kernel4.4.94_x2000-sdk_v8.0-20220125/01_ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125/ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2>
+- **FTP user:** `ingenic_public`
+- **FTP password:** `BFdg2f9B12`
+- **File to download:** `ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2`
+- **Credentials reference:** <https://forum.ingenic.com/official-docs/id-802.html?utm_source=chatgpt.com>
+
+The FTP server is an Ingenic source-distribution channel. The archive is not included in this repository or in any project release. Verify the source tree, module metadata, and runtime behavior after building.
 
 ## Downloading from Baidu Pan
 

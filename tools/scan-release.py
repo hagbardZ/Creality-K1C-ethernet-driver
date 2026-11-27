@@ -13,10 +13,11 @@ PRIVATE_DIRS = {
     ".git", "vendor", "sdk", "toolchain", "sysroot", "kernel", "firmware",
     "private", "evidence", "downloads", "build", "output", "package-work",
 }
+VERSION = (Path(__file__).resolve().parents[1] / "VERSION").read_text(encoding="utf-8").strip()
 GENERATED_DIRS = {"output", "package-work", "__pycache__"}
 ARCHIVE_ALLOW = {
-    Path("dist/creality-k1c-ethernet-driver-v0.1.1.tar.gz"),
-    Path("dist/creality-k1c-ethernet-driver-v0.1.1.zip"),
+    Path(f"dist/creality-k1c-ethernet-driver-v{VERSION}.tar.gz"),
+    Path(f"dist/creality-k1c-ethernet-driver-v{VERSION}.zip"),
     Path("k1c-usb-ethernet-v1.0.5-runtime.tar.gz"),
 }
 LOCAL_SDK_DIR = "ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125"

@@ -25,7 +25,7 @@ readme = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 required = [
     "## Latest ready-to-install release: v1.0.5",
     "releases/tag/v1.0.5",
-    "This branch is the older v0.1.1",
+    "This branch is the v0.1.2 local build-tools lineage",
     "docs/LATEST-RUNTIME.md",
     "drop_l2_8899",
     "rx_ipv4_only",

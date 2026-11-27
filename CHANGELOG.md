@@ -5,6 +5,15 @@
 > see [v1.0.3](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3)
 > and its [release history](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/release/v1.0.3-rc1/docs/RELEASE-HISTORY.md).
 
+## 0.1.2 - 2026-11-27
+
+- Added a root `BUILD.md` with the complete local build record.
+- Bundled all five locally built modules in the source TAR and ZIP payloads.
+- Added deterministic release payload generation with module and package checksums.
+- Added ASIX AX88772 link-up evidence supplied by the user; RTL8152 remains build-verified only.
+- Excluded SDK, kernel, toolchain and private paths from release archives.
+- Documented the Ingenic FTP kernel source URL, public credentials and Ingenic forum credentials reference.
+
 ## 0.1.1 - 2026-06-23
 
 - Rewrote the documentation as a practical step-by-step guide.

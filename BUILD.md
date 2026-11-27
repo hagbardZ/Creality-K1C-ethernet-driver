@@ -2,15 +2,15 @@
 
 ## Scope
 
-This document records the complete `v0.1.1` local build-tools workflow in this repository. It covers the external inputs, kernel gates, adapter declarations, build commands, verification results, module hashes and release-archive layout.
+This document records the complete `v0.1.2` local build-tools workflow in this repository. It covers the external inputs, kernel gates, adapter declarations, build commands, verification results, module hashes and release-archive layout.
 
-This is not the immutable prebuilt v1.0.5 runtime lineage. The v1.0.5 release was qualified on USB ID `0b95:1790`; the `v0.1.1` build tools add local-build support for USB IDs `2001:3c05` and `0bda:8153`. The ASIX `asix.ko` module was later copied to a printer by the user and reported as bringing the USB Ethernet adapter up and working; the supplied log identifies the adapter as `ASIX AX88772 USB 2.0 Ethernet` and shows `link up, 100Mbps, full-duplex`. That log does not include the USB vendor/product ID. RTL8152 support remains source-declared and build-verified only.
+This is not the immutable prebuilt v1.0.5 runtime lineage. The v1.0.5 release was qualified on USB ID `0b95:1790`; the `v0.1.2` build tools add local-build support for USB IDs `2001:3c05` and `0bda:8153`. The ASIX `asix.ko` module was later copied to a printer by the user and reported as bringing the USB Ethernet adapter up and working; the supplied log identifies the adapter as `ASIX AX88772 USB 2.0 Ethernet` and shows `link up, 100Mbps, full-duplex`. That log does not include the USB vendor/product ID. RTL8152 support remains source-declared and build-verified only.
 
 ## Build Identity
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.1` |
+| Version | `0.1.2` |
 | Kernel release | `4.4.94` |
 | Architecture | `mips` |
 | ELF class | 32-bit LSB relocatable |
@@ -28,6 +28,14 @@ The repository does not contain a kernel tree, SDK, compiler, firmware blob or p
 - A prepared, compatible K1C kernel tree for Linux `4.4.94`, including generated headers and any symbol-version data required by that tree.
 - An Ingenic MIPS cross-toolchain whose `${CROSS_COMPILE}gcc -dumpmachine` result visibly mentions MIPS.
 - Host tools: `sh`, `make`, `find`, `sed`, `awk`, `grep`, `sort`, `sha256sum`, `file`; optional `modinfo` and `readelf` for verification.
+
+The matching Ingenic kernel source archive can be downloaded directly from the Ingenic FTP server:
+
+```text
+ftp://ftp.ingenic.com.cn/DevSupport/X2000/X2000/01_SW/07_kernel4.4.94_x2000-sdk_v8.0-20220125/01_ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125/ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2
+```
+
+FTP user: `ingenic_public`; FTP password: `BFdg2f9B12`. Ingenic documents these credentials at <https://forum.ingenic.com/official-docs/id-802.html?utm_source=chatgpt.com>. See [source acquisition](docs/SOURCE-ACQUISITION.md) for the Baidu Pan alternative and archive checks. Do not commit or upload the downloaded SDK, kernel tree or toolchain copy.
 
 Recorded toolchain identity from the successful local build:
 
@@ -137,17 +145,17 @@ The ASIX module declares USB ID `2001:3c05`. The RTL8152 module declares USB ID 
 `tools/build-release-archives.py` creates deterministic archives with fixed timestamps and stable ownership fields. It bundles the source tree and a generated `package/` payload that mirrors the v1.0.5 runtime layout:
 
 ```text
-creality-k1c-ethernet-driver-v0.1.1/package/modules/mii.ko
-creality-k1c-ethernet-driver-v0.1.1/package/modules/usbnet.ko
-creality-k1c-ethernet-driver-v0.1.1/package/modules/asix.ko
-creality-k1c-ethernet-driver-v0.1.1/package/modules/cdc_ncm.ko
-creality-k1c-ethernet-driver-v0.1.1/package/modules/r8152.ko
-creality-k1c-ethernet-driver-v0.1.1/package/module-hashes.sha256
-creality-k1c-ethernet-driver-v0.1.1/package/package-manifest.txt
-creality-k1c-ethernet-driver-v0.1.1/package/README.md
-creality-k1c-ethernet-driver-v0.1.1/package/SHA256SUMS
-creality-k1c-ethernet-driver-v0.1.1/package/<runtime scripts>
-creality-k1c-ethernet-driver-v0.1.1/package/config.conf.example
+creality-k1c-ethernet-driver-v0.1.2/package/modules/mii.ko
+creality-k1c-ethernet-driver-v0.1.2/package/modules/usbnet.ko
+creality-k1c-ethernet-driver-v0.1.2/package/modules/asix.ko
+creality-k1c-ethernet-driver-v0.1.2/package/modules/cdc_ncm.ko
+creality-k1c-ethernet-driver-v0.1.2/package/modules/r8152.ko
+creality-k1c-ethernet-driver-v0.1.2/package/module-hashes.sha256
+creality-k1c-ethernet-driver-v0.1.2/package/package-manifest.txt
+creality-k1c-ethernet-driver-v0.1.2/package/README.md
+creality-k1c-ethernet-driver-v0.1.2/package/SHA256SUMS
+creality-k1c-ethernet-driver-v0.1.2/package/<runtime scripts>
+creality-k1c-ethernet-driver-v0.1.2/package/config.conf.example
 ```
 
 Generated payloads are written under `package-work/` and are never committed. `output/`, `package-work/`, `dist/` and SDK/kernel/toolchain directories are excluded from the source-file set.
@@ -161,7 +169,7 @@ sha256sum -c dist/SHA256SUMS
 Check the bundled package payload after extracting either archive:
 
 ```sh
-cd creality-k1c-ethernet-driver-v0.1.1/package
+cd creality-k1c-ethernet-driver-v0.1.2/package
 sha256sum -c module-hashes.sha256
 sha256sum -c SHA256SUMS
 ```

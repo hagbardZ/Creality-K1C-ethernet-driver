@@ -8,6 +8,9 @@ Unofficial USB Ethernet driver/runtime for the **2023-generation Creality K1C**,
 
 No SDK or compiler is required to install the released runtime. To rebuild the kernel modules from source, a compatible external Creality/Ingenic kernel tree and MIPS cross-toolchain are required.
 
+The matching kernel source archive is available from Ingenic FTP at
+<ftp://ftp.ingenic.com.cn/DevSupport/X2000/X2000/01_SW/07_kernel4.4.94_x2000-sdk_v8.0-20220125/01_ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125/ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2> using FTP user `ingenic_public` and password `BFdg2f9B12`; Ingenic documents the credentials at <https://forum.ingenic.com/official-docs/id-802.html?utm_source=chatgpt.com>. See [source acquisition](docs/SOURCE-ACQUISITION.md) and [full build information](BUILD.md).
+
 **[v1.0.5 installation and upgrade instructions](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/INSTALL-v1.0.5.md)** · [Release notes](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/RELEASE-NOTES-v1.0.5.md) · [Hardware scope and limitations](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/RELEASE-NOTES-v1.0.5.md) · [Filter modes](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/FILTER-MODES-v1.0.5.md) · [Latest-runtime guide](docs/LATEST-RUNTIME.md)
 
 **Historical defect:** [v1.0.3](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3) had an installation/startup defect: its startup script expects an outdated CDC-NCM module hash; a full root overlay may also interrupt boot-hook installation. Do not recommend v1.0.3 for new installs. v1.0.5 corrects the hash pin and stages the boot hook before modifying the runtime. Older affected runtime releases were retired during repository privacy cleanup. See [Issue #2](https://github.com/Zaknin/Creality-K1C-ethernet-driver/issues/2).
@@ -26,14 +29,14 @@ The identical v1.0.4 runtime modules and networking scripts passed a guarded phy
 
 ## About the default `main` branch
 
-This branch is the older v0.1.1 local build-tools lineage, **not** the prebuilt runtime shipped as v1.0.5.
+This branch is the v0.1.2 local build-tools lineage, **not** the prebuilt runtime shipped as v1.0.5.
  Do not use the `main` branch's installation paths or build-tools scripts as the v1.0.5 runtime installer.
 
 The local build-tools workflow now targets `mii.ko`, `usbnet.ko`, `asix.ko`, `cdc_ncm.ko`, and `r8152.ko`, so a locally built package can include `asix.ko` for USB ID `2001:3c05` and `r8152.ko` for USB ID `0bda:8153` when your supplied kernel tree declares those IDs and exposes `CONFIG_USB_NET_AX8817X` and `CONFIG_USB_RTL8152`. That is a local-build capability, not a new prebuilt v1.0.5 asset.
 
 The user reported a successful printer test with the locally built `asix.ko`: the ASIX AX88772 USB Ethernet adapter registered and reached link up at 100 Mbps full duplex; the exact USB vendor/product ID was not captured. No equivalent physical test was reported for `r8152.ko`.
 
-The v0.1.1 source archives bundle these five locally built modules under `package/modules/`; they do not bundle the SDK, kernel tree or cross-toolchain. See [full build information](BUILD.md).
+The v0.1.2 source archives bundle these five locally built modules under `package/modules/`; they do not bundle the SDK, kernel tree or cross-toolchain. See [full build information](BUILD.md).
 
 Use the immutable [v1.0.5 source tag](https://github.com/Zaknin/Creality-K1C-ethernet-driver/tree/v1.0.5) for the corresponding runtime source and the [release-maintenance branch](https://github.com/Zaknin/Creality-K1C-ethernet-driver/tree/release/v1.0.3-rc1) for historical runtime reference (new feature work starts from v1.0.5). The distinct build-tools and runtime histories are deliberately not merged.
 
