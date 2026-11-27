@@ -1,9 +1,9 @@
 # Install On The Printer
 
-> **Scope:** This document describes the legacy **v0.1.1 local build-tools**
-> workflow in the `main` branch, **not** the prebuilt v1.0.3 release.
+> **Scope:** This document describes the **v0.1.1 local build-tools**
+> workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
-> For the current prebuilt release use the [current v1.0.3 runtime guide](LATEST-RUNTIME.md).
+> For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
 >
 Run the host-side commands in this guide on the Linux or WSL build machine. Commands beginning with `ssh "$PRINTER_HOST"` run on the printer.
 
@@ -95,7 +95,7 @@ ssh "$PRINTER_HOST" \
   '/usr/data/k1c-usb-ethernet-local/runtime/start-usb-ethernet.sh'
 ```
 
-This loads `mii`, `usbnet`, and `cdc_ncm`, brings up `usb0` if present, runs DHCP with `udhcpc` when available, and prints status.
+This loads `mii`, `usbnet`, `asix`, `cdc_ncm`, and `r8152` when they are not already present, brings up `usb0` if present, runs DHCP with `udhcpc` when available, and prints status.
 
 ## 8. Check Status
 
@@ -107,7 +107,7 @@ Look for:
 
 - `usb0`
 - an IPv4 address on `usb0`
-- `mii`, `usbnet`, and `cdc_ncm` in `lsmod`
+- `mii`, `usbnet`, `asix`, `cdc_ncm`, and `r8152` in `lsmod` where they are loadable modules
 - routes that match your test plan
 
 ## 9. Test The Ethernet IP

@@ -23,8 +23,8 @@ import sys
 
 readme = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 required = [
-    "## Latest ready-to-install release: v1.0.3",
-    "releases/tag/v1.0.3",
+    "## Latest ready-to-install release: v1.0.5",
+    "releases/tag/v1.0.5",
     "This branch is the older v0.1.1",
     "docs/LATEST-RUNTIME.md",
     "drop_l2_8899",

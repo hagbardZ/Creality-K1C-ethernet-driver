@@ -1,20 +1,22 @@
 # Build Guide
 
-> **Scope:** This document describes the legacy **v0.1.1 local build-tools**
-> workflow in the `main` branch, **not** the prebuilt v1.0.3 release.
+> **Scope:** This document describes the **v0.1.1 local build-tools**
+> workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
-> For the current prebuilt release use the [current v1.0.3 runtime guide](LATEST-RUNTIME.md).
+> For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
 >
 This guide covers the build-machine side. Run these commands on Linux or WSL, not on the printer.
 
 ## 1. What This Step Does
 
-The build step asks your compatible K1C kernel tree to build exactly three modules:
+The build step asks your compatible K1C kernel tree to build exactly five modules:
 
 ```text
 mii.ko
 usbnet.ko
+asix.ko
 cdc_ncm.ko
+r8152.ko
 ```
 
 The scripts copy the finished files into `output/modules/` and save the build log in `output/logs/build-modules.log`.
@@ -61,7 +63,7 @@ BUILD_LOG_DIR=output/logs
 : Must be `4.4.94`. The checker looks for this value in `include/generated/utsrelease.h`.
 
 `KERNEL_DIR`
-: Path to the prepared kernel tree containing `Makefile`, `drivers/net/mii.c`, `drivers/net/usb/usbnet.c`, and `drivers/net/usb/cdc_ncm.c`.
+: Path to the prepared kernel tree containing `Makefile`, `drivers/net/mii.c`, `drivers/net/usb/usbnet.c`, `drivers/net/usb/asix.c` or `asix_devices.c`, `drivers/net/usb/cdc_ncm.c`, and `drivers/net/usb/r8152.c`. It must also declare USB ID `2001:3c05` in the ASIX source with `CONFIG_USB_NET_AX8817X`, and USB ID `0bda:8153` in the RTL8152 source with `CONFIG_USB_RTL8152`.
 
 `CROSS_COMPILE`
 : Compiler prefix. The script runs `${CROSS_COMPILE}gcc -dumpmachine` and expects the result to mention MIPS. The compiler is not supplied by this repository.
@@ -89,7 +91,7 @@ Common messages:
 - `KERNEL_DIR does not exist`: fix the kernel path.
 - `cross compiler target is not visibly MIPS`: fix `CROSS_COMPILE`.
 - `prepared kernel marker missing`: the kernel tree is not prepared.
-- `Module.symvers missing`: if the target kernel has `CONFIG_MODVERSIONS=y`, obtain the matching symbol versions from the vendor build. The qualified v1.0.3 kernel has this disabled; consult its separate source-build guide.
+- `Module.symvers missing`: if the target kernel has `CONFIG_MODVERSIONS=y`, obtain the matching symbol versions from the vendor build. The qualified v1.0.5 kernel has this disabled; consult its separate source-build guide.
 
 ## 6. Inspect The Kernel Tree
 
@@ -98,17 +100,25 @@ Load the build settings and inspect the tree:
 ```sh
 . ../k1c-build.env
 scripts/inspect-kernel-tree.sh --kernel-dir "$KERNEL_DIR"
+scripts/check-asix-device-id.sh --kernel-dir "$KERNEL_DIR"
+scripts/check-realtek-device-id.sh --kernel-dir "$KERNEL_DIR"
 ```
 
-The script checks for:
+The inspection script checks for:
 
 ```text
 Makefile
 drivers/net/mii.c
 drivers/net/usb/usbnet.c
+drivers/net/usb/asix.c or drivers/net/usb/asix_devices.c
 drivers/net/usb/cdc_ncm.c
+drivers/net/usb/r8152.c
 include/generated/utsrelease.h containing 4.4.94
 ```
+
+The ASIX check reports `support=declared` only when it finds USB ID `2001:3c05` in the ASIX source and `CONFIG_USB_NET_AX8817X` in Kconfig. It exits with status `2` and `support=unconfirmed` otherwise. Do not build `asix.ko` for that adapter from an unconfirmed tree.
+
+The RTL8152 check reports `support=declared` only when it finds USB ID `0bda:8153` in `r8152.c` and `CONFIG_USB_RTL8152` in Kconfig. It accepts either a direct vendor/product pair or the `VENDOR_ID_REALTEK` macro form. It exits with status `2` and `support=unconfirmed` otherwise. Do not build `r8152.ko` for that adapter from an unconfirmed tree.
 
 ## 7. Understand The Result
 
@@ -134,7 +144,9 @@ The script runs `make` in `KERNEL_DIR` for:
 ```text
 drivers/net/mii.ko
 drivers/net/usb/usbnet.ko
+drivers/net/usb/asix.ko
 drivers/net/usb/cdc_ncm.ko
+drivers/net/usb/r8152.ko
 ```
 
 If a module is not produced, the script stops with `expected built module missing`.
@@ -146,7 +158,9 @@ After a successful build:
 ```text
 output/modules/mii.ko
 output/modules/usbnet.ko
+output/modules/asix.ko
 output/modules/cdc_ncm.ko
+output/modules/r8152.ko
 output/modules/build-metadata.txt
 output/modules/SHA256SUMS
 ```
@@ -178,5 +192,11 @@ tail -n 100 output/logs/build-modules.log
 
 `expected built module missing`
 : `make` ran, but the expected `.ko` file was not created. Check `output/logs/build-modules.log`.
+
+`2001:3c05 ASIX support is unconfirmed`
+: The tree does not declare the adapter ID or `CONFIG_USB_NET_AX8817X`. Use a tree that matches your adapter and enable the ASIX driver before building.
+
+`0bda:8153 RTL8152 support is unconfirmed`
+: The tree does not declare the adapter ID or `CONFIG_USB_RTL8152`. Use a tree that includes `r8152.c` and enable the Realtek driver before building.
 
 After the build succeeds, continue with [VERIFY.md](VERIFY.md).

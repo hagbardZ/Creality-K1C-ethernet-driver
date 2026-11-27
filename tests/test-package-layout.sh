@@ -6,7 +6,9 @@ trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/modules"
 printf 'not an elf\n' >"$tmp/modules/mii.ko"
 printf 'not an elf\n' >"$tmp/modules/usbnet.ko"
+printf 'not an elf\n' >"$tmp/modules/asix.ko"
 printf 'not an elf\n' >"$tmp/modules/cdc_ncm.ko"
+printf 'not an elf\n' >"$tmp/modules/r8152.ko"
 if "$ROOT/scripts/package-local-build.sh" --modules-dir "$tmp/modules" --out "$tmp/out" >/tmp/k1c-package.out 2>&1; then
   echo "package unexpectedly accepted fake modules"
   exit 1

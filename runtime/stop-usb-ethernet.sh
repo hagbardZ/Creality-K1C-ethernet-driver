@@ -9,7 +9,7 @@ if have_iface "$USB_IFACE"; then
   ip link set "$USB_IFACE" down || true
 fi
 
-for module in cdc_ncm usbnet mii; do
+for module in r8152 cdc_ncm asix usbnet mii; do
   rmmod "$module" >/dev/null 2>&1 || true
 done
 log "usb ethernet stopped"

@@ -8,5 +8,5 @@ echo "usb_iface=$USB_IFACE"
 ip link show "$USB_IFACE" 2>/dev/null || true
 ip addr show "$USB_IFACE" 2>/dev/null || true
 ip route show default 2>/dev/null || true
-lsmod 2>/dev/null | grep -E '^(mii|usbnet|cdc_ncm)[[:space:]]' || true
+lsmod 2>/dev/null | grep -E '^(mii|usbnet|asix|cdc_ncm|r8152)[[:space:]]' || true
 

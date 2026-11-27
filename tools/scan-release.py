@@ -13,12 +13,14 @@ PRIVATE_DIRS = {
     ".git", "vendor", "sdk", "toolchain", "sysroot", "kernel", "firmware",
     "private", "evidence", "downloads", "build", "output", "package-work",
 }
-GENERATED_DIRS = {"output"}
+GENERATED_DIRS = {"output", "package-work"}
 ARCHIVE_ALLOW = {
     Path("dist/creality-k1c-ethernet-driver-v0.1.1.tar.gz"),
     Path("dist/creality-k1c-ethernet-driver-v0.1.1.zip"),
 }
-SOURCE_ARCHIVE = "ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2"
+LOCAL_SDK_DIR = "ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125"
+LOCAL_SDK_ARCHIVE = LOCAL_SDK_DIR + ".tar.bz2"
+SOURCE_ARCHIVE = LOCAL_SDK_ARCHIVE
 WIN_USER_PATH = "C:" + "\\\\" + "Users" + "\\\\"
 PRIVATE_KEY_HEADER = "BEGIN " + r"(?:OPENSSH|RSA|DSA|EC)" + " " + "PRIVATE" + " " + "KEY"
 CREDENTIAL_WORDS = ["pass" + "word", "pass" + "wd", "tok" + "en", r"api[_-]?key", "sec" + "ret"]
@@ -48,6 +50,8 @@ def scan(root: Path) -> list[str]:
         rp = path.relative_to(root)
         parts = set(rp.parts)
         if ".git" in parts:
+            continue
+        if rp.as_posix() == LOCAL_SDK_ARCHIVE or LOCAL_SDK_DIR in parts:
             continue
         if rp.parts and rp.parts[0] in GENERATED_DIRS:
             continue

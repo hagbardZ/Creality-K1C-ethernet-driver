@@ -13,7 +13,7 @@ Usage:
   scripts/package-local-build.sh --modules-dir output/modules --out output/package
 
 Options:
-  --modules-dir DIR    Directory containing the three verified .ko files.
+  --modules-dir DIR    Directory containing the five verified .ko files.
   --out DIR            Output directory. Default: output/package.
 
 Output:
@@ -50,7 +50,10 @@ This locally generated package is not distributed by the project.
 It contains modules built by the local user from the user's own source/toolchain.
 EOF
 
-sha256sum "$work/modules"/mii.ko "$work/modules"/usbnet.ko "$work/modules"/cdc_ncm.ko >"$work/module-hashes.sha256"
+: >"$work/module-hashes.sha256"
+for module in $(expected_modules); do
+  sha256sum "$work/modules/$module" >>"$work/module-hashes.sha256"
+done
 find "$work" -type f | sort | sed "s#^$work/##" >"$work/package-manifest.txt"
 reject_private_text "$work"
 

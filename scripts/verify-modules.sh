@@ -14,7 +14,7 @@ Usage:
   scripts/verify-modules.sh --modules-dir output/modules --kernel-release 4.4.94
 
 Options:
-  --modules-dir DIR       Directory containing mii.ko, usbnet.ko, cdc_ncm.ko.
+  --modules-dir DIR       Directory containing mii.ko, usbnet.ko, asix.ko, cdc_ncm.ko, r8152.ko.
   --kernel-release REL    Expected kernel release. Default: 4.4.94.
   --report-dir DIR        Report directory. Default: output/verify.
 
@@ -43,8 +43,17 @@ for module in $(expected_modules); do
   [ -f "$MODULES_DIR/$module" ] || die "missing expected module: $module"
 done
 
-extras=$(find "$MODULES_DIR" -maxdepth 1 -type f -name '*.ko' ! -name mii.ko ! -name usbnet.ko ! -name cdc_ncm.ko -print)
-[ -z "$extras" ] || die "unexpected module(s): $extras"
+extras=
+for path in "$MODULES_DIR"/*.ko; do
+  [ -f "$path" ] || continue
+  name=${path##*/}
+  keep=no
+  for expected in $(expected_modules); do
+    [ "$name" = "$expected" ] && keep=yes
+  done
+  [ "$keep" = yes ] || extras="$extras $name"
+done
+[ -z "$extras" ] || die "unexpected module(s):$extras"
 
 for module in $(expected_modules); do
   file "$MODULES_DIR/$module" | tee "$REPORT_DIR/$module.file.txt" >/dev/null
@@ -52,7 +61,10 @@ for module in $(expected_modules); do
     die "$module does not look like an ELF/kernel module"
   fi
   if command -v modinfo >/dev/null 2>&1; then
-    modinfo "$MODULES_DIR/$module" >"$REPORT_DIR/$module.modinfo.txt" || die "modinfo failed for $module"
+    raw="$REPORT_DIR/$module.modinfo.raw"
+    modinfo "$MODULES_DIR/$module" >"$raw" || die "modinfo failed for $module"
+    sed -E 's#^(filename:[[:space:]]*).*#\1<redacted>#' "$raw" >"$REPORT_DIR/$module.modinfo.txt"
+    rm -f "$raw"
     if grep '^vermagic:' "$REPORT_DIR/$module.modinfo.txt" >/dev/null 2>&1; then
       grep '^vermagic:' "$REPORT_DIR/$module.modinfo.txt" | grep "$KERNEL_RELEASE" >/dev/null 2>&1 || die "$module vermagic does not include $KERNEL_RELEASE"
     fi
@@ -62,7 +74,13 @@ for module in $(expected_modules); do
   fi
 done
 
-sha256sum "$MODULES_DIR"/mii.ko "$MODULES_DIR"/usbnet.ko "$MODULES_DIR"/cdc_ncm.ko >"$REPORT_DIR/SHA256SUMS"
-printf '%s\n' mii usbnet cdc_ncm >"$REPORT_DIR/dependency-order.txt"
+: >"$REPORT_DIR/SHA256SUMS"
+for module in $(expected_modules); do
+  sha256sum "$MODULES_DIR/$module" >>"$REPORT_DIR/SHA256SUMS"
+done
+: >"$REPORT_DIR/dependency-order.txt"
+for name in $(expected_module_names); do
+  printf '%s\n' "$name" >>"$REPORT_DIR/dependency-order.txt"
+done
 reject_private_text "$REPORT_DIR"
 note "module verification ok"

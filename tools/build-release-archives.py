@@ -28,8 +28,12 @@ EXCLUDE_DIRS = {
     "firmware",
     "private",
     "evidence",
+    "ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125",
 }
-EXCLUDE_FILES = {"RELEASE-FILES.sha256"}
+EXCLUDE_FILES = {
+    "RELEASE-FILES.sha256",
+    "ingenic-linux-kernel4.4.94-x2000_v12-v8.0-20220125.tar.bz2",
+}
 
 
 def project_root() -> Path:

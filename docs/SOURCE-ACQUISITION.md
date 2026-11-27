@@ -1,9 +1,9 @@
 # Getting the kernel source
 
-> **Scope:** This document describes the legacy **v0.1.1 local build-tools**
-> workflow in the `main` branch, **not** the prebuilt v1.0.3 release.
+> **Scope:** This document describes the **v0.1.1 local build-tools**
+> workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
-> For the current prebuilt release use the [current v1.0.3 runtime guide](LATEST-RUNTIME.md).
+> For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
 >
 You need a kernel source tree that matches the printer closely enough to build loadable modules. Ordinary upstream Linux `4.4.94` may not match the K1C. Vendor patches, kernel configuration, exported symbols, compiler ABI, and endianness can all affect whether a module loads.
 
@@ -88,12 +88,20 @@ find ~/k1c-kernel-source \
   -print
 ```
 
+```sh
+find ~/k1c-kernel-source \
+  -type f \
+  -path '*/drivers/net/usb/asix.c' \
+  -print
+```
+
 The correct `KERNEL_DIR` is the kernel root containing:
 
 ```text
 Makefile
 drivers/net/mii.c
 drivers/net/usb/usbnet.c
+drivers/net/usb/asix.c
 drivers/net/usb/cdc_ncm.c
 ```
 
@@ -110,8 +118,14 @@ Source files normally include the top-level `Makefile` and driver sources such a
 ```text
 drivers/net/mii.c
 drivers/net/usb/usbnet.c
+drivers/net/usb/asix.c or drivers/net/usb/asix_devices.c
 drivers/net/usb/cdc_ncm.c
+drivers/net/usb/r8152.c
 ```
+
+For `2001:3c05` AX88772 adapters, `drivers/net/usb/asix.c` or `asix_devices.c` must declare USB ID `2001:3c05`, and Kconfig must expose `CONFIG_USB_NET_AX8817X`. Use `scripts/check-asix-device-id.sh --kernel-dir "$KERNEL_DIR"` before building.
+
+For `0bda:8153` RTL8153 adapters, `drivers/net/usb/r8152.c` must declare USB ID `0bda:8153`, and Kconfig must expose `CONFIG_USB_RTL8152`. Use `scripts/check-realtek-device-id.sh --kernel-dir "$KERNEL_DIR"` before building.
 
 The current scripts also expect or check for generated build markers:
 
@@ -121,7 +135,8 @@ include/generated/autoconf.h
 # Module.symvers is also needed when CONFIG_MODVERSIONS=y
 ```
 
-The generated headers are normally produced while configuring, preparing, or building the kernel. A matching top-level `Module.symvers` is required if `CONFIG_MODVERSIONS=y`; for the qualified v1.0.3 K1C kernel configuration, `CONFIG_MODVERSIONS` is disabled and the top-level file was not required. They must match the target printer ABI closely enough for loadable modules. Merely extracting the source archive may not produce a ready-to-build tree.
+The generated headers are normally produced while configuring, preparing, or building the kernel. A matching top-level `Module.symvers` is required if `CONFIG_MODVERSIONS=y`; for the qualified v1.0.5 K1C kernel configuration, `CONFIG_MODVERSIONS` is disabled and the top-level file was not required.
+ They must match the target printer ABI closely enough for loadable modules. Merely extracting the source archive may not produce a ready-to-build tree.
 
 `scripts/prepare-kernel.sh` does not download or prepare a kernel tree. It prints a guard message and exits because this repository cannot safely recreate unknown Creality or Ingenic build state.
 

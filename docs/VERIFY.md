@@ -1,9 +1,9 @@
 # Verify The Built Modules
 
-> **Scope:** This document describes the legacy **v0.1.1 local build-tools**
-> workflow in the `main` branch, **not** the prebuilt v1.0.3 release.
+> **Scope:** This document describes the **v0.1.1 local build-tools**
+> workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
-> For the current prebuilt release use the [current v1.0.3 runtime guide](LATEST-RUNTIME.md).
+> For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
 >
 Run verification on the Linux or WSL build machine after `scripts/build-modules.sh` succeeds.
 
@@ -18,7 +18,9 @@ The module directory must contain exactly:
 ```text
 output/modules/mii.ko
 output/modules/usbnet.ko
+output/modules/asix.ko
 output/modules/cdc_ncm.ko
+output/modules/r8152.ko
 ```
 
 Extra `.ko` files are rejected so the package does not accidentally include unrelated modules.
@@ -32,7 +34,9 @@ Expected files include:
 ```text
 output/verify/mii.ko.file.txt
 output/verify/usbnet.ko.file.txt
+output/verify/asix.ko.file.txt
 output/verify/cdc_ncm.ko.file.txt
+output/verify/r8152.ko.file.txt
 output/verify/SHA256SUMS
 output/verify/dependency-order.txt
 ```
@@ -42,7 +46,9 @@ If `modinfo` is installed, the script also writes:
 ```text
 output/verify/mii.ko.modinfo.txt
 output/verify/usbnet.ko.modinfo.txt
+output/verify/asix.ko.modinfo.txt
 output/verify/cdc_ncm.ko.modinfo.txt
+output/verify/r8152.ko.modinfo.txt
 ```
 
 If `readelf` is installed, it writes:
@@ -50,7 +56,9 @@ If `readelf` is installed, it writes:
 ```text
 output/verify/mii.ko.readelf.txt
 output/verify/usbnet.ko.readelf.txt
+output/verify/asix.ko.readelf.txt
 output/verify/cdc_ncm.ko.readelf.txt
+output/verify/r8152.ko.readelf.txt
 ```
 
 ## What The Checks Mean
@@ -68,7 +76,7 @@ output/verify/cdc_ncm.ko.readelf.txt
 : Must include the expected kernel release. If it does not include `4.4.94`, rebuild with the correct tree and configuration.
 
 `SHA256SUMS`
-: Records hashes for the three built modules so you can compare them later.
+: Records hashes for the five built modules so you can compare them later.
 
 Successful verification does not guarantee the modules will work at runtime. It means the files are shaped like kernel modules and match the checks this repository can perform before installing them.
 

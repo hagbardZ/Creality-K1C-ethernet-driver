@@ -4,8 +4,13 @@ DIR=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 # shellcheck disable=SC1091
 . "$DIR/common.sh"
 
-for module in mii usbnet cdc_ncm; do
-  if ! lsmod 2>/dev/null | awk '{print $1}' | grep "^$module$" >/dev/null 2>&1; then
+module_present() {
+  [ -d "/sys/module/$1" ] && return 0
+  lsmod 2>/dev/null | awk '{print $1}' | grep "^$1$" >/dev/null 2>&1
+}
+
+for module in mii usbnet asix cdc_ncm r8152; do
+  if ! module_present "$module"; then
     insmod "$INSTALL_DIR/modules/$module.ko" || modprobe "$module" || {
       log "failed to load $module"
       exit 1

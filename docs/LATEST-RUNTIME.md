@@ -12,6 +12,6 @@ v1.0.3 contains a known `cdc_ncm.ko` runtime hash-pin mismatch and may fail to i
 
 Boot-hook installation still needs writable root overlay space. Manual-only installation is possible without enabling boot integration.
 
-See the [v1.0.5 release notes and hardware qualification scope](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/RELEASE-NOTES-v1.0.5.md) and [filter guide](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/FILTER-MODES-v1.0.5.md).
+See the [v1.0.5 release notes and hardware qualification scope](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/RELEASE-NOTES-v1.0.5.md) and [filter guide](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/v1.0.5/docs/FILTER-MODES-v1.0.5.md). The v1.0.5 filter modes include `drop_l2_8899` and `rx_ipv4_only`.
 
-The old `main` branch's install/build documents relate to a different, local-build-tools workflow and must not be mixed with these prebuilt release archives.
+The old `main` branch's install/build documents relate to a different, local-build-tools workflow and must not be mixed with these prebuilt release archives. The current `main` build tools can build `asix.ko` locally for USB ID `2001:3c05` and `r8152.ko` locally for USB ID `0bda:8153`, but no such prebuilt asset is published in v1.0.5.

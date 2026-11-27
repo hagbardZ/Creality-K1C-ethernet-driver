@@ -1,9 +1,9 @@
 # Troubleshooting
 
-> **Scope:** This document describes the legacy **v0.1.1 local build-tools**
-> workflow in the `main` branch, **not** the prebuilt v1.0.3 release.
+> **Scope:** This document describes the **v0.1.1 local build-tools**
+> workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
-> For the current prebuilt release use the [current v1.0.3 runtime guide](LATEST-RUNTIME.md).
+> For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
 >
 These commands assume you are in the repository root on the Linux or WSL build machine unless the command uses `ssh "$PRINTER_HOST"`.
 
@@ -43,7 +43,29 @@ Read the end of the build log:
 tail -n 100 output/logs/build-modules.log
 ```
 
-If the script says `expected built module missing`, the kernel build did not create one of the three required files.
+If the script says `expected built module missing`, the kernel build did not create one of the five required files.
+
+## ASIX Support Is Unconfirmed
+
+Run:
+
+```sh
+. ../k1c-build.env
+scripts/check-asix-device-id.sh --kernel-dir "$KERNEL_DIR"
+```
+
+`support=unconfirmed` means the kernel tree does not declare USB ID `2001:3c05` or `CONFIG_USB_NET_AX8817X`. Use a tree that matches the adapter, or enable the ASIX driver in the kernel configuration before building. Do not install an `asix.ko` built from an unconfirmed tree.
+
+## RTL8152 Support Is Unconfirmed
+
+Run:
+
+```sh
+. ../k1c-build.env
+scripts/check-realtek-device-id.sh --kernel-dir "$KERNEL_DIR"
+```
+
+`support=unconfirmed` means the kernel tree does not declare USB ID `0bda:8153` or `CONFIG_USB_RTL8152`. Use a tree with `drivers/net/usb/r8152.c`, or enable the Realtek driver in the kernel configuration before building. Do not install an `r8152.ko` built from an unconfirmed tree.
 
 ## Module Verification Failed
 
@@ -90,10 +112,10 @@ Check the printer log and loaded modules:
 
 ```sh
 ssh "$PRINTER_HOST" 'dmesg | tail -n 100'
-ssh "$PRINTER_HOST" 'lsmod | grep -E "^(mii|usbnet|cdc_ncm)"'
+ssh "$PRINTER_HOST" 'lsmod | grep -E "^(mii|usbnet|asix|cdc_ncm|r8152)"'
 ```
 
-A load failure usually points to a source, compiler, `vermagic`, or dependency mismatch.
+A load failure usually points to a source, compiler, `vermagic`, or dependency mismatch. A driver compiled directly into the kernel will not appear in `lsmod`; check `/sys/module/<name>` or `dmesg` instead.
 
 ## `usb0` Does Not Appear
 
@@ -104,7 +126,7 @@ ssh "$PRINTER_HOST" 'ip link show usb0'
 ssh "$PRINTER_HOST" 'dmesg | tail -n 100'
 ```
 
-Also check the USB adapter, cable, and adapter chipset. This project expects an adapter handled by `cdc_ncm`.
+Also check the USB adapter, cable, and adapter chipset. The local build-tools workflow supports adapters handled by `cdc_ncm`, ASIX AX88772 adapters with USB ID `2001:3c05` handled by `asix`, and RTL8153 adapters with USB ID `0bda:8153` handled by `r8152`.
 
 ## `usb0` Has No IP Address
 

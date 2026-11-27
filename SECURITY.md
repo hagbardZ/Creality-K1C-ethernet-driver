@@ -4,7 +4,7 @@
 
 This project provides an unofficial Creality K1C USB Ethernet runtime
 and a separate legacy build-tools branch. The **latest ready-to-install
-runtime is [v1.0.3](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3)**,
+runtime is [v1.0.5](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.5)**,
 physically tested on the 2023 K1C, Linux 4.4.94, with ASIX USB
 ID 0b95:1790.
 
@@ -35,7 +35,7 @@ Always redact credentials and private environment details from logs.
   recovery path during a first hardware test.
 
 For practical installation and rollback instructions, see the
-[current v1.0.3 runtime guide](docs/LATEST-RUNTIME.md).
+[current v1.0.5 runtime guide](docs/LATEST-RUNTIME.md).
 
 ## License and provenance
 

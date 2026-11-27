@@ -49,7 +49,20 @@ require_host_arg() {
 }
 
 expected_modules() {
-  printf '%s\n' mii.ko usbnet.ko cdc_ncm.ko
+    printf '%s\n' mii.ko usbnet.ko asix.ko cdc_ncm.ko r8152.ko
+}
+
+expected_module_names() {
+    printf '%s\n' mii usbnet asix cdc_ncm r8152
+}
+
+expected_module_source_paths() {
+    printf '%s\n' \
+        drivers/net/mii.ko \
+        drivers/net/usb/usbnet.ko \
+        drivers/net/usb/asix.ko \
+        drivers/net/usb/cdc_ncm.ko \
+        drivers/net/usb/r8152.ko
 }
 
 project_root() {

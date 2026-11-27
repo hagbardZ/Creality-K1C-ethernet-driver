@@ -12,6 +12,8 @@ from pathlib import Path
 root = Path(sys.argv[1])
 
 host_scripts = [
+    "scripts/check-asix-device-id.sh",
+    "scripts/check-realtek-device-id.sh",
     "scripts/check-environment.sh",
     "scripts/inspect-kernel-tree.sh",
     "scripts/prepare-kernel.sh",
@@ -69,13 +71,13 @@ for rel in host_scripts:
         raise SystemExit(f"legacy build-tools docs omit {rel}")
 
 required_readme = [
-    "v1.0.3",
-    "releases/tag/v1.0.3",
+    "v1.0.5",
+    "releases/tag/v1.0.5",
     "docs/LATEST-RUNTIME.md",
     "drop_l2_8899",
     "rx_ipv4_only",
     "v0.1.1",
-    "not",
+    "This branch is the older v0.1.1",
     "2023-generation",
     "4.4.94",
 ]
@@ -85,13 +87,15 @@ for text in required_readme:
 
 current_guide = (root / "docs/LATEST-RUNTIME.md").read_text(encoding="utf-8")
 for text in (
-    "k1c-usb-ethernet-v1.0.3-runtime.tar.gz",
-    "stop-primary-ethernet.sh",
-    "uninstall-usb-ethernet.sh",
+    "v1.0.5",
+    "releases/tag/v1.0.5",
+    "0b95:1790",
+    "2001:3c05",
+    "0bda:8153",
+    "r8152.ko",
     "drop_l2_8899",
     "rx_ipv4_only",
     "Wi-Fi",
-    "rx_errors",
 ):
     if text not in current_guide:
         raise SystemExit(f"latest runtime guide missing {text}")

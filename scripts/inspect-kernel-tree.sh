@@ -40,11 +40,30 @@ bad=0
 [ -f "$KERNEL_DIR/drivers/net/mii.c" ] && score=$((score + 1)) || bad=$((bad + 1))
 [ -f "$KERNEL_DIR/drivers/net/usb/usbnet.c" ] && score=$((score + 1)) || bad=$((bad + 1))
 [ -f "$KERNEL_DIR/drivers/net/usb/cdc_ncm.c" ] && score=$((score + 1)) || bad=$((bad + 1))
+if [ -f "$KERNEL_DIR/drivers/net/usb/asix.c" ] ||
+   [ -f "$KERNEL_DIR/drivers/net/usb/asix_devices.c" ]; then
+  score=$((score + 1))
+else
+  bad=$((bad + 1))
+fi
+[ -f "$KERNEL_DIR/drivers/net/usb/r8152.c" ] && score=$((score + 1)) || bad=$((bad + 1))
 [ -f "$KERNEL_DIR/include/generated/utsrelease.h" ] && grep "4.4.94" "$KERNEL_DIR/include/generated/utsrelease.h" >/dev/null 2>&1 && score=$((score + 1)) || bad=$((bad + 1))
 
-if [ "$bad" -ge 3 ]; then
+if "$ROOT/scripts/check-asix-device-id.sh" --kernel-dir "$KERNEL_DIR" >/dev/null 2>&1; then
+  asix_id=declared
+else
+  asix_id=unconfirmed
+fi
+
+if "$ROOT/scripts/check-realtek-device-id.sh" --kernel-dir "$KERNEL_DIR" >/dev/null 2>&1; then
+  realtek_id=declared
+else
+  realtek_id=unconfirmed
+fi
+
+if [ "$bad" -ge 4 ]; then
   verdict=INCOMPATIBLE
-elif [ "$score" -ge 5 ]; then
+elif [ "$score" -ge 8 ]; then
   verdict=LIKELY
 else
   verdict=UNCONFIRMED
@@ -54,6 +73,8 @@ cat <<EOF
 compatibility=$verdict
 matched_markers=$score
 missing_or_unconfirmed_markers=$bad
+asix_device_id=$asix_id
+realtek_device_id=$realtek_id
 note=heuristic only; this does not prove exact vendor source identity
 EOF
 

@@ -1,9 +1,9 @@
 # Requirements
 
-> **Scope:** This document describes the legacy **v0.1.1 local build-tools**
-> workflow in the `main` branch, **not** the prebuilt v1.0.3 release.
+> **Scope:** This document describes the **v0.1.1 local build-tools**
+> workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
-> For the current prebuilt release use the [current v1.0.3 runtime guide](LATEST-RUNTIME.md).
+> For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
 >
 Host requirements:
 
@@ -12,6 +12,8 @@ Host requirements:
 - Python 3 for release archive tooling and tests.
 - A user-supplied MIPS Linux cross compiler, configured through a prefix such as `CROSS_COMPILE=/path/to/toolchain/bin/mips-linux-gnu-`.
 - A user-supplied, prepared kernel tree matching the printer ABI closely enough for loadable modules.
+- For `2001:3c05` ASIX adapters, the tree must include `asix.c` or `asix_devices.c`, declare USB ID `2001:3c05`, and expose `CONFIG_USB_NET_AX8817X=m`.
+- For `0bda:8153` RTL8153 adapters, the tree must include `drivers/net/usb/r8152.c`, declare USB ID `0bda:8153`, and expose `CONFIG_USB_RTL8152=m`.
 
 Build configuration defaults:
 
