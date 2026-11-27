@@ -5,6 +5,13 @@
 > see [v1.0.3](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3)
 > and its [release history](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/release/v1.0.3-rc1/docs/RELEASE-HISTORY.md).
 
+## 0.1.5 - 2026-11-27
+
+- Replaced the archive-root wrapper with a full v1.0.5-style installer that installs the generated `package/` payload directly.
+- Kept the local-build defaults: `/usr/data/k1c-usb-ethernet-local` and `/etc/init.d/usb_ethernet_primary`.
+- Kept `package/install.sh` directly runnable with the same kernel, checksum, destination and boot-hook safety checks.
+- Updated release-archive documentation and tests for the full root installer.
+
 ## 0.1.4 - 2026-11-27
 
 - Added an archive-root `install.sh` that installs the complete generated release package, matching the v1.0.5 archive entry point.

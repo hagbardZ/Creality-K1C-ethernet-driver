@@ -27,8 +27,8 @@ if grep -RilE 'MIT License covers.*(vendor|firmware|SDK|toolchain|kernel module)
 fi
 
 python3 "$ROOT/tools/build-release-archives.py" >/tmp/k1c-license-archive.out
-tar -tzf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.tar.gz" | grep '/LICENSE$' >/dev/null
-python3 - "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.zip" <<'PY'
+tar -tzf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.5.tar.gz" | grep '/LICENSE$' >/dev/null
+python3 - "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.5.zip" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as zf:
     names = zf.namelist()

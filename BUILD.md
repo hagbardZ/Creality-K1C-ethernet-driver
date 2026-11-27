@@ -2,15 +2,15 @@
 
 ## Scope
 
-This document records the complete `v0.1.4` local build-tools workflow in this repository. It covers the external inputs, kernel gates, adapter declarations, build commands, verification results, module hashes and release-archive layout.
+This document records the complete `v0.1.5` local build-tools workflow in this repository. It covers the external inputs, kernel gates, adapter declarations, build commands, verification results, module hashes and release-archive layout.
 
-This is not the immutable prebuilt v1.0.5 runtime lineage. The v1.0.5 release was qualified on USB ID `0b95:1790`; the `v0.1.4` build tools add local-build support for USB IDs `2001:3c05` and `0bda:8153`. The ASIX `asix.ko` module was later copied to a printer by the user and reported as bringing the USB Ethernet adapter up and working; the supplied log identifies the adapter as `ASIX AX88772 USB 2.0 Ethernet` and shows `link up, 100Mbps, full-duplex`. That log does not include the USB vendor/product ID. RTL8152 support remains source-declared and build-verified only.
+This is not the immutable prebuilt v1.0.5 runtime lineage. The v1.0.5 release was qualified on USB ID `0b95:1790`; the `v0.1.5` build tools add local-build support for USB IDs `2001:3c05` and `0bda:8153`. The ASIX `asix.ko` module was later copied to a printer by the user and reported as bringing the USB Ethernet adapter up and working; the supplied log identifies the adapter as `ASIX AX88772 USB 2.0 Ethernet` and shows `link up, 100Mbps, full-duplex`. That log does not include the USB vendor/product ID. RTL8152 support remains source-declared and build-verified only.
 
 ## Build Identity
 
 | Field | Value |
 | --- | --- |
-| Version | `0.1.4` |
+| Version | `0.1.5` |
 | Kernel release | `4.4.94` |
 | Architecture | `mips` |
 | ELF class | 32-bit LSB relocatable |
@@ -145,25 +145,25 @@ The ASIX module declares USB ID `2001:3c05`. The RTL8152 module declares USB ID 
 `tools/build-release-archives.py` creates deterministic archives with fixed timestamps and stable ownership fields. It bundles the source tree and a generated `package/` payload that mirrors the v1.0.5 runtime layout:
 
 ```text
-creality-k1c-ethernet-driver-v0.1.4/install.sh
-creality-k1c-ethernet-driver-v0.1.4/package/modules/mii.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/usbnet.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/asix.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/cdc_ncm.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/r8152.ko
-creality-k1c-ethernet-driver-v0.1.4/package/install.sh
-creality-k1c-ethernet-driver-v0.1.4/package/S46usb_ethernet_primary
-creality-k1c-ethernet-driver-v0.1.4/package/module-hashes.sha256
-creality-k1c-ethernet-driver-v0.1.4/package/package-manifest.txt
-creality-k1c-ethernet-driver-v0.1.4/package/README.md
-creality-k1c-ethernet-driver-v0.1.4/package/SHA256SUMS
-creality-k1c-ethernet-driver-v0.1.4/package/<runtime scripts>
-creality-k1c-ethernet-driver-v0.1.4/package/config.conf.example
+creality-k1c-ethernet-driver-v0.1.5/install.sh
+creality-k1c-ethernet-driver-v0.1.5/package/modules/mii.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/usbnet.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/asix.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/cdc_ncm.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/r8152.ko
+creality-k1c-ethernet-driver-v0.1.5/package/install.sh
+creality-k1c-ethernet-driver-v0.1.5/package/S46usb_ethernet_primary
+creality-k1c-ethernet-driver-v0.1.5/package/module-hashes.sha256
+creality-k1c-ethernet-driver-v0.1.5/package/package-manifest.txt
+creality-k1c-ethernet-driver-v0.1.5/package/README.md
+creality-k1c-ethernet-driver-v0.1.5/package/SHA256SUMS
+creality-k1c-ethernet-driver-v0.1.5/package/<runtime scripts>
+creality-k1c-ethernet-driver-v0.1.5/package/config.conf.example
 ```
 
 Generated payloads are written under `package-work/` and are never committed. `output/`, `package-work/`, `dist/` and SDK/kernel/toolchain directories are excluded from the source-file set.
 
-The generated archive-root `install.sh` delegates to `package/install.sh` and installs the whole release package. The package installer mirrors the v1.0.5 safety model: it checks Linux 4.4.94, verifies both checksum files, refuses an existing destination and installs to `/usr/data/k1c-usb-ethernet-local` by default. Boot integration is opt-in via `--enable-boot` and only allowed with the default destination.
+The generated archive-root `install.sh` is a full v1.0.5-style installer that installs the `package/` payload directly. It mirrors the v1.0.5 safety model: it checks Linux 4.4.94, verifies both checksum files, refuses an existing destination and installs to `/usr/data/k1c-usb-ethernet-local` by default. Boot integration is opt-in via `--enable-boot` and only allowed with the default destination. `package/install.sh` remains directly runnable.
 
 Check the finished archives from the repository root:
 
@@ -174,7 +174,7 @@ sha256sum -c dist/SHA256SUMS
 Check the bundled package payload after extracting either archive:
 
 ```sh
-cd creality-k1c-ethernet-driver-v0.1.4/package
+cd creality-k1c-ethernet-driver-v0.1.5/package
 sha256sum -c module-hashes.sha256
 sha256sum -c SHA256SUMS
 ```

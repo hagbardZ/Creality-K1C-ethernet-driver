@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-This default `main` branch is the **v0.1.4 scripts-only build-tools** lineage; it does not vendor third-party kernel source, SDKs, toolchains, sysroots, firmware, or binary kernel modules. The independently versioned [v1.0.3 runtime release](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3) distributes **prebuilt kernel modules and corresponding module source** under their applicable licenses, but still does not distribute a vendor SDK, full kernel source, toolchain or firmware.
+This default `main` branch is the **v0.1.5 scripts-only build-tools** lineage; it does not vendor third-party kernel source, SDKs, toolchains, sysroots, firmware, or binary kernel modules. The independently versioned [v1.0.3 runtime release](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3) distributes **prebuilt kernel modules and corresponding module source** under their applicable licenses, but still does not distribute a vendor SDK, full kernel source, toolchain or firmware.
 
 ## Project code
 

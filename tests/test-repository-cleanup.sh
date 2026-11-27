@@ -24,8 +24,8 @@ printf '%s\n' "$tracked" | grep -E '(^|/).*-v[0-9][^/]*\.(tar\.gz|zip)$' && {
   exit 1
 }
 
-[ "$(cat "$ROOT/VERSION")" = "0.1.4" ] || {
-  echo "VERSION is not 0.1.4"
+[ "$(cat "$ROOT/VERSION")" = "0.1.5" ] || {
+  echo "VERSION is not 0.1.5"
   exit 1
 }
 
@@ -46,8 +46,8 @@ fi
 
 python3 "$ROOT/tools/build-release-archives.py" >/tmp/k1c-cleanup-archive.out
 
-tar -tzf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.tar.gz" | sed 's#^[^/]*/##' | tr -d '\r' | sort > /tmp/k1c-tar-list.out
-python3 - "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.zip" > /tmp/k1c-zip-list.out <<'PY'
+tar -tzf "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.5.tar.gz" | sed 's#^[^/]*/##' | tr -d '\r' | sort > /tmp/k1c-tar-list.out
+python3 - "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.5.zip" > /tmp/k1c-zip-list.out <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as zf:
     for name in zf.namelist():

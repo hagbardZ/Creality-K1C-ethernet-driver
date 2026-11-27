@@ -1,6 +1,6 @@
 # Package The Local Build
 
-> **Scope:** This document describes the **v0.1.4 local build-tools**
+> **Scope:** This document describes the **v0.1.5 local build-tools**
 > workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
 > For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
@@ -44,27 +44,27 @@ python3 tools/build-release-archives.py --modules-dir output/modules
 Both archives contain:
 
 ```text
-creality-k1c-ethernet-driver-v0.1.4/install.sh
-creality-k1c-ethernet-driver-v0.1.4/package/modules/mii.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/usbnet.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/asix.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/cdc_ncm.ko
-creality-k1c-ethernet-driver-v0.1.4/package/modules/r8152.ko
-creality-k1c-ethernet-driver-v0.1.4/package/module-hashes.sha256
-creality-k1c-ethernet-driver-v0.1.4/package/install.sh
-creality-k1c-ethernet-driver-v0.1.4/package/S46usb_ethernet_primary
-creality-k1c-ethernet-driver-v0.1.4/package/package-manifest.txt
-creality-k1c-ethernet-driver-v0.1.4/package/SHA256SUMS
+creality-k1c-ethernet-driver-v0.1.5/install.sh
+creality-k1c-ethernet-driver-v0.1.5/package/modules/mii.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/usbnet.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/asix.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/cdc_ncm.ko
+creality-k1c-ethernet-driver-v0.1.5/package/modules/r8152.ko
+creality-k1c-ethernet-driver-v0.1.5/package/module-hashes.sha256
+creality-k1c-ethernet-driver-v0.1.5/package/install.sh
+creality-k1c-ethernet-driver-v0.1.5/package/S46usb_ethernet_primary
+creality-k1c-ethernet-driver-v0.1.5/package/package-manifest.txt
+creality-k1c-ethernet-driver-v0.1.5/package/SHA256SUMS
 ```
 
 The archives also contain the source tree and runtime scripts. They do not include the SDK, kernel tree, cross-toolchain or private paths. See the [full build record](../BUILD.md).
 
 ## Install From A Release Archive
 
-The generated root `install.sh` installs the whole release package by delegating to `package/install.sh`. The package installer follows the v1.0.5 safety model: it checks the Linux release, verifies `module-hashes.sha256` and `SHA256SUMS`, refuses to overwrite an existing destination, and does not enable boot unless asked:
+The generated root `install.sh` is a full v1.0.5-style installer that installs the `package/` payload directly. It follows the v1.0.5 safety model: it checks the Linux release, verifies `module-hashes.sha256` and `SHA256SUMS`, refuses to overwrite an existing destination, and does not enable boot unless asked:
 
 ```sh
-cd creality-k1c-ethernet-driver-v0.1.4
+cd creality-k1c-ethernet-driver-v0.1.5
 sh install.sh
 sh install.sh --enable-boot
 ```

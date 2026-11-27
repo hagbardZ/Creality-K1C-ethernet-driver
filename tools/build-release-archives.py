@@ -186,19 +186,21 @@ echo "install: installed v$VERSION to $dest"
 echo "install: run $dest/start-primary-ethernet.sh to start Ethernet-primary mode"
 """
 
-ROOT_INSTALLER = """#!/bin/sh
-set -eu
-
-SCRIPT_DIR="$(CDPATH= cd "$(dirname "$0")" && pwd)"
-PACKAGE_INSTALLER="$SCRIPT_DIR/package/install.sh"
-
-if [ ! -f "$PACKAGE_INSTALLER" ]; then
-  echo "install: ERROR: missing package installer: $PACKAGE_INSTALLER" >&2
-  exit 1
-fi
-
-exec sh "$PACKAGE_INSTALLER" "$@"
-"""
+ROOT_INSTALLER = (
+    INSTALLER.replace('PACKAGE_DIR="$SCRIPT_DIR"', 'PACKAGE_DIR="$SCRIPT_DIR/package"')
+    .replace(
+        "missing module-hashes.sha256 beside install.sh:",
+        "missing package/module-hashes.sha256:",
+    )
+    .replace(
+        "missing SHA256SUMS beside install.sh:",
+        "missing package/SHA256SUMS:",
+    )
+    .replace(
+        "missing S46usb_ethernet_primary beside install.sh:",
+        "missing package/S46usb_ethernet_primary:",
+    )
+)
 
 BOOT_HOOK_SCRIPT = """#!/bin/sh
 
@@ -335,7 +337,7 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
         newline="\n",
     )
     (work / "install.sh").write_text(
-        ROOT_INSTALLER,
+        ROOT_INSTALLER.replace("__VERSION__", VERSION),
         encoding="utf-8",
         newline="\n",
     )
@@ -382,9 +384,9 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
         "sha256sum -c SHA256SUMS\n"
         "```\n\n"
         "## Installation\n\n"
-        "The archive-root `install.sh` delegates to this package installer and "
-        "installs the whole release. You can also run `sh install.sh` from this "
-        "directory on a K1C with Linux 4.4.94. "
+        "The archive-root `install.sh` is a full installer that installs this "
+        "package directly. You can also run `sh install.sh` from this directory "
+        "on a K1C with Linux 4.4.94. "
         "The installer verifies module hashes and package integrity, refuses "
         "an existing destination, and installs to "
         "`/usr/data/k1c-usb-ethernet-local` by default. Use `--dest DIR` for "
