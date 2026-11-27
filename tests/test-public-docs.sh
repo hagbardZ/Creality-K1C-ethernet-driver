@@ -23,17 +23,21 @@ import sys
 
 readme = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 required = [
-    "## Latest ready-to-install release: v1.0.5",
-    "releases/tag/v1.0.5",
+    "## Latest release: v0.1.5",
+    "releases/tag/v0.1.5",
     "This branch is the v0.1.5 local build-tools lineage",
-    "docs/LATEST-RUNTIME.md",
     "drop_l2_8899",
     "rx_ipv4_only",
     "The 2025 K1C revision",
     "unofficial community project",
+    "USB_IFACE=eth0",
+    "S46usb_ethernet_primary",
 ]
 for text in required:
     if text not in readme:
         raise SystemExit(f"missing required README text: {text!r}")
+
+if "v1.0.5" in readme:
+    raise SystemExit("README still references v1.0.5")
 print("public docs=pass")
 PY

@@ -71,9 +71,9 @@ for rel in host_scripts:
         raise SystemExit(f"legacy build-tools docs omit {rel}")
 
 required_readme = [
-    "v1.0.5",
-    "releases/tag/v1.0.5",
-    "docs/LATEST-RUNTIME.md",
+    "releases/tag/v0.1.5",
+    "creality-k1c-ethernet-driver-v0.1.5.tar.gz",
+    "creality-k1c-ethernet-driver-v0.1.5.zip",
     "drop_l2_8899",
     "rx_ipv4_only",
     "v0.1.5",
@@ -81,10 +81,15 @@ required_readme = [
     "archive-root `install.sh`",
     "2023-generation",
     "4.4.94",
+    "USB_IFACE=eth0",
+    "S46usb_ethernet_primary",
 ]
 for text in required_readme:
     if text not in readme:
         raise SystemExit(f"README missing current release text: {text}")
+
+if "v1.0.5" in readme:
+    raise SystemExit("README still references v1.0.5")
 
 current_guide = (root / "docs/LATEST-RUNTIME.md").read_text(encoding="utf-8")
 for text in (
