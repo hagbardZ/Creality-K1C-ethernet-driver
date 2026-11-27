@@ -76,8 +76,9 @@ required_readme = [
     "docs/LATEST-RUNTIME.md",
     "drop_l2_8899",
     "rx_ipv4_only",
-    "v0.1.3",
-    "This branch is the v0.1.3 local build-tools lineage",
+    "v0.1.4",
+    "This branch is the v0.1.4 local build-tools lineage",
+    "archive-root `install.sh`",
     "2023-generation",
     "4.4.94",
 ]

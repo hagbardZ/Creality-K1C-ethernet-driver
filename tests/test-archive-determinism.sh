@@ -7,9 +7,9 @@ for name in mii.ko usbnet.ko asix.ko cdc_ncm.ko r8152.ko; do
   printf '\177ELF%s' "$name" >"$MODULES/$name"
 done
 python3 "$ROOT/tools/build-release-archives.py" --modules-dir "$MODULES" >/tmp/k1c-archive-1.out
-first=$(sha256sum "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.3.tar.gz" "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.3.zip")
+first=$(sha256sum "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.tar.gz" "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.zip")
 python3 "$ROOT/tools/build-release-archives.py" --modules-dir "$MODULES" >/tmp/k1c-archive-2.out
-second=$(sha256sum "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.3.tar.gz" "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.3.zip")
+second=$(sha256sum "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.tar.gz" "$ROOT/dist/creality-k1c-ethernet-driver-v0.1.4.zip")
 [ "$first" = "$second" ] || { echo "archive hashes changed"; exit 1; }
 python3 "$ROOT/tools/scan-release.py" "$ROOT"
 echo "archive determinism=pass"

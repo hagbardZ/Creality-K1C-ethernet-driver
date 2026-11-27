@@ -5,6 +5,12 @@
 > see [v1.0.3](https://github.com/Zaknin/Creality-K1C-ethernet-driver/releases/tag/v1.0.3)
 > and its [release history](https://github.com/Zaknin/Creality-K1C-ethernet-driver/blob/release/v1.0.3-rc1/docs/RELEASE-HISTORY.md).
 
+## 0.1.4 - 2026-11-27
+
+- Added an archive-root `install.sh` that installs the complete generated release package, matching the v1.0.5 archive entry point.
+- Kept `package/install.sh` as the direct package installer used by the root wrapper.
+- Updated release-archive documentation and tests for the root installer.
+
 ## 0.1.3 - 2026-11-27
 
 - Added a v1.0.5-style installer to generated release archives with kernel, checksum, destination and boot-hook safety checks.

@@ -186,6 +186,20 @@ echo "install: installed v$VERSION to $dest"
 echo "install: run $dest/start-primary-ethernet.sh to start Ethernet-primary mode"
 """
 
+ROOT_INSTALLER = """#!/bin/sh
+set -eu
+
+SCRIPT_DIR="$(CDPATH= cd "$(dirname "$0")" && pwd)"
+PACKAGE_INSTALLER="$SCRIPT_DIR/package/install.sh"
+
+if [ ! -f "$PACKAGE_INSTALLER" ]; then
+  echo "install: ERROR: missing package installer: $PACKAGE_INSTALLER" >&2
+  exit 1
+fi
+
+exec sh "$PACKAGE_INSTALLER" "$@"
+"""
+
 BOOT_HOOK_SCRIPT = """#!/bin/sh
 
 PACKAGE_DIR=/usr/data/k1c-usb-ethernet-local
@@ -263,6 +277,8 @@ def mode_for(rel: Path) -> int:
     parts = rel.parts
     if not parts:
         return 0o644
+    if len(parts) == 1 and rel.name == "install.sh":
+        return 0o755
     if rel.suffix in {".sh", ".py"} and (parts[0] in {"scripts", "runtime", "tests", "tools"} or parts[0] == "package"):
         return 0o755
     if parts[0] == "package" and rel.name == "S46usb_ethernet_primary":
@@ -318,6 +334,11 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
         encoding="utf-8",
         newline="\n",
     )
+    (work / "install.sh").write_text(
+        ROOT_INSTALLER,
+        encoding="utf-8",
+        newline="\n",
+    )
 
     hash_lines = [f"{digests[name]}  modules/{name}" for name in MODULES]
     (package / "module-hashes.sha256").write_text("\n".join(hash_lines) + "\n", encoding="utf-8", newline="\n")
@@ -361,7 +382,9 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
         "sha256sum -c SHA256SUMS\n"
         "```\n\n"
         "## Installation\n\n"
-        "Run `sh install.sh` from this directory on a K1C with Linux 4.4.94. "
+        "The archive-root `install.sh` delegates to this package installer and "
+        "installs the whole release. You can also run `sh install.sh` from this "
+        "directory on a K1C with Linux 4.4.94. "
         "The installer verifies module hashes and package integrity, refuses "
         "an existing destination, and installs to "
         "`/usr/data/k1c-usb-ethernet-local` by default. Use `--dest DIR` for "
@@ -386,7 +409,8 @@ def generate_package(root: Path, modules_dir: Path, work: Path) -> list[Path]:
     (package / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8", newline="\n")
 
     return sorted(
-        (Path("package") / p.relative_to(package) for p in package.rglob("*") if p.is_file()),
+        [Path("install.sh")]
+        + [Path("package") / p.relative_to(package) for p in package.rglob("*") if p.is_file()],
         key=lambda p: p.as_posix(),
     )
 
