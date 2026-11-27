@@ -29,14 +29,14 @@ The identical v1.0.4 runtime modules and networking scripts passed a guarded phy
 
 ## About the default `main` branch
 
-This branch is the v0.1.2 local build-tools lineage, **not** the prebuilt runtime shipped as v1.0.5.
+This branch is the v0.1.3 local build-tools lineage, **not** the prebuilt runtime shipped as v1.0.5.
  Do not use the `main` branch's installation paths or build-tools scripts as the v1.0.5 runtime installer.
 
 The local build-tools workflow now targets `mii.ko`, `usbnet.ko`, `asix.ko`, `cdc_ncm.ko`, and `r8152.ko`, so a locally built package can include `asix.ko` for USB ID `2001:3c05` and `r8152.ko` for USB ID `0bda:8153` when your supplied kernel tree declares those IDs and exposes `CONFIG_USB_NET_AX8817X` and `CONFIG_USB_RTL8152`. That is a local-build capability, not a new prebuilt v1.0.5 asset.
 
 The user reported a successful printer test with the locally built `asix.ko`: the ASIX AX88772 USB Ethernet adapter registered and reached link up at 100 Mbps full duplex; the exact USB vendor/product ID was not captured. No equivalent physical test was reported for `r8152.ko`.
 
-The v0.1.2 source archives bundle these five locally built modules under `package/modules/`; they do not bundle the SDK, kernel tree or cross-toolchain. See [full build information](BUILD.md).
+The v0.1.3 source archives bundle these five locally built modules under `package/modules/`; they do not bundle the SDK, kernel tree or cross-toolchain. See [full build information](BUILD.md).
 
 Use the immutable [v1.0.5 source tag](https://github.com/Zaknin/Creality-K1C-ethernet-driver/tree/v1.0.5) for the corresponding runtime source and the [release-maintenance branch](https://github.com/Zaknin/Creality-K1C-ethernet-driver/tree/release/v1.0.3-rc1) for historical runtime reference (new feature work starts from v1.0.5). The distinct build-tools and runtime histories are deliberately not merged.
 

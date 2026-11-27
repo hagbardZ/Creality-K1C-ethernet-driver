@@ -1,6 +1,6 @@
 # Disclaimer
 
-Creality K1C Ethernet Driver is an independent community project. This default `main` branch is its older scripts-only build-tools lineage (v0.1.2). The separately versioned v1.0.3 runtime release distributes compatible prebuilt Linux kernel modules and their corresponding source under the applicable licenses. It is not affiliated with, endorsed by, or supported by Creality, Ingenic, or any vendor.
+Creality K1C Ethernet Driver is an independent community project. This default `main` branch is its older scripts-only build-tools lineage (v0.1.3). The separately versioned v1.0.3 runtime release distributes compatible prebuilt Linux kernel modules and their corresponding source under the applicable licenses. It is not affiliated with, endorsed by, or supported by Creality, Ingenic, or any vendor.
 
 Creality and K1C names are used only to identify compatibility. No endorsement or official support is implied.
 

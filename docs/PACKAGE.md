@@ -1,6 +1,6 @@
 # Package The Local Build
 
-> **Scope:** This document describes the **v0.1.2 local build-tools**
+> **Scope:** This document describes the **v0.1.3 local build-tools**
 > workflow in the `main` branch, **not** the prebuilt v1.0.5 release.
 > Installation directories, startup scripts and runtime policies differ.
 > For the current prebuilt release use the [current v1.0.5 runtime guide](LATEST-RUNTIME.md).
@@ -44,17 +44,30 @@ python3 tools/build-release-archives.py --modules-dir output/modules
 Both archives contain:
 
 ```text
-creality-k1c-ethernet-driver-v0.1.2/package/modules/mii.ko
-creality-k1c-ethernet-driver-v0.1.2/package/modules/usbnet.ko
-creality-k1c-ethernet-driver-v0.1.2/package/modules/asix.ko
-creality-k1c-ethernet-driver-v0.1.2/package/modules/cdc_ncm.ko
-creality-k1c-ethernet-driver-v0.1.2/package/modules/r8152.ko
-creality-k1c-ethernet-driver-v0.1.2/package/module-hashes.sha256
-creality-k1c-ethernet-driver-v0.1.2/package/package-manifest.txt
-creality-k1c-ethernet-driver-v0.1.2/package/SHA256SUMS
+creality-k1c-ethernet-driver-v0.1.3/package/modules/mii.ko
+creality-k1c-ethernet-driver-v0.1.3/package/modules/usbnet.ko
+creality-k1c-ethernet-driver-v0.1.3/package/modules/asix.ko
+creality-k1c-ethernet-driver-v0.1.3/package/modules/cdc_ncm.ko
+creality-k1c-ethernet-driver-v0.1.3/package/modules/r8152.ko
+creality-k1c-ethernet-driver-v0.1.3/package/module-hashes.sha256
+creality-k1c-ethernet-driver-v0.1.3/package/install.sh
+creality-k1c-ethernet-driver-v0.1.3/package/S46usb_ethernet_primary
+creality-k1c-ethernet-driver-v0.1.3/package/package-manifest.txt
+creality-k1c-ethernet-driver-v0.1.3/package/SHA256SUMS
 ```
 
 The archives also contain the source tree and runtime scripts. They do not include the SDK, kernel tree, cross-toolchain or private paths. See the [full build record](../BUILD.md).
+
+## Install From A Release Archive
+
+The generated `package/install.sh` follows the v1.0.5 safety model. It checks the Linux release, verifies `module-hashes.sha256` and `SHA256SUMS`, refuses to overwrite an existing destination, and does not enable boot unless asked:
+
+```sh
+sh install.sh
+sh install.sh --enable-boot
+```
+
+The default destination is `/usr/data/k1c-usb-ethernet-local`. Boot integration uses `/etc/init.d/usb_ethernet_primary` and is refused outside the default destination. This generated installer is distinct from the SSH workflow in [INSTALL.md](INSTALL.md).
 
 ## Check The Package Hash
 
